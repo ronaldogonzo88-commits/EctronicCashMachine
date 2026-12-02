@@ -45,14 +45,18 @@
             btn5 = new Button();
             btn1 = new Button();
             btn4 = new Button();
-            Deny = new Button();
+            btnDeny = new Button();
             btnConfirm = new Button();
-            button17 = new Button();
+            btnReceipt = new Button();
+            btnTransfer = new Button();
+            btnChangePin = new Button();
+            btnLogOut = new Button();
+            btnCancel = new Button();
             SuspendLayout();
             // 
             // btn9
             // 
-            btn9.Location = new Point(795, 148);
+            btn9.Location = new Point(473, 265);
             btn9.Name = "btn9";
             btn9.Size = new Size(56, 23);
             btn9.TabIndex = 0;
@@ -63,7 +67,7 @@
             // lblOutput
             // 
             lblOutput.AutoSize = true;
-            lblOutput.Location = new Point(324, 232);
+            lblOutput.Location = new Point(315, 114);
             lblOutput.Name = "lblOutput";
             lblOutput.Size = new Size(175, 15);
             lblOutput.TabIndex = 1;
@@ -71,32 +75,34 @@
             // 
             // txtPin
             // 
-            txtPin.Location = new Point(649, 103);
+            txtPin.Location = new Point(327, 220);
             txtPin.Name = "txtPin";
             txtPin.Size = new Size(202, 23);
             txtPin.TabIndex = 2;
             // 
             // btnWithdraw
             // 
-            btnWithdraw.Location = new Point(107, 148);
+            btnWithdraw.Location = new Point(188, 73);
             btnWithdraw.Name = "btnWithdraw";
             btnWithdraw.Size = new Size(75, 32);
             btnWithdraw.TabIndex = 3;
             btnWithdraw.Text = "Withdraw";
             btnWithdraw.UseVisualStyleBackColor = true;
+            btnWithdraw.Click += btnWithdraw_Click;
             // 
             // btnBalance
             // 
-            btnBalance.Location = new Point(107, 103);
+            btnBalance.Location = new Point(188, 18);
             btnBalance.Name = "btnBalance";
             btnBalance.Size = new Size(75, 32);
             btnBalance.TabIndex = 4;
             btnBalance.Text = "Balance";
             btnBalance.UseVisualStyleBackColor = true;
+            btnBalance.Click += btnBalance_Click;
             // 
             // btn7
             // 
-            btn7.Location = new Point(649, 148);
+            btn7.Location = new Point(327, 265);
             btn7.Name = "btn7";
             btn7.Size = new Size(56, 23);
             btn7.TabIndex = 5;
@@ -106,7 +112,7 @@
             // 
             // btn8
             // 
-            btn8.Location = new Point(722, 148);
+            btn8.Location = new Point(400, 265);
             btn8.Name = "btn8";
             btn8.Size = new Size(56, 23);
             btn8.TabIndex = 6;
@@ -119,7 +125,7 @@
             lblTitle.AutoSize = true;
             lblTitle.BackColor = SystemColors.ButtonHighlight;
             lblTitle.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblTitle.Location = new Point(300, 103);
+            lblTitle.Location = new Point(315, 18);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(227, 32);
             lblTitle.TabIndex = 7;
@@ -127,7 +133,7 @@
             // 
             // btnClear
             // 
-            btnClear.Location = new Point(795, 300);
+            btnClear.Location = new Point(473, 403);
             btnClear.Name = "btnClear";
             btnClear.Size = new Size(56, 23);
             btnClear.TabIndex = 9;
@@ -137,7 +143,7 @@
             // 
             // btn0
             // 
-            btn0.Location = new Point(722, 300);
+            btn0.Location = new Point(400, 403);
             btn0.Name = "btn0";
             btn0.Size = new Size(56, 23);
             btn0.TabIndex = 10;
@@ -147,7 +153,7 @@
             // 
             // btnAccept
             // 
-            btnAccept.Location = new Point(649, 300);
+            btnAccept.Location = new Point(327, 403);
             btnAccept.Name = "btnAccept";
             btnAccept.Size = new Size(56, 23);
             btnAccept.TabIndex = 11;
@@ -157,7 +163,7 @@
             // 
             // btn3
             // 
-            btn3.Location = new Point(795, 254);
+            btn3.Location = new Point(473, 357);
             btn3.Name = "btn3";
             btn3.Size = new Size(56, 23);
             btn3.TabIndex = 12;
@@ -167,7 +173,7 @@
             // 
             // btn2
             // 
-            btn2.Location = new Point(722, 254);
+            btn2.Location = new Point(400, 357);
             btn2.Name = "btn2";
             btn2.Size = new Size(56, 23);
             btn2.TabIndex = 13;
@@ -177,7 +183,7 @@
             // 
             // btn6
             // 
-            btn6.Location = new Point(795, 199);
+            btn6.Location = new Point(473, 316);
             btn6.Name = "btn6";
             btn6.Size = new Size(56, 23);
             btn6.TabIndex = 14;
@@ -187,7 +193,7 @@
             // 
             // btn5
             // 
-            btn5.Location = new Point(722, 199);
+            btn5.Location = new Point(400, 316);
             btn5.Name = "btn5";
             btn5.Size = new Size(56, 23);
             btn5.TabIndex = 15;
@@ -197,7 +203,7 @@
             // 
             // btn1
             // 
-            btn1.Location = new Point(649, 254);
+            btn1.Location = new Point(327, 357);
             btn1.Name = "btn1";
             btn1.Size = new Size(56, 23);
             btn1.TabIndex = 16;
@@ -207,7 +213,7 @@
             // 
             // btn4
             // 
-            btn4.Location = new Point(649, 199);
+            btn4.Location = new Point(327, 316);
             btn4.Name = "btn4";
             btn4.Size = new Size(56, 23);
             btn4.TabIndex = 17;
@@ -215,41 +221,85 @@
             btn4.UseVisualStyleBackColor = true;
             btn4.Click += btn4_Click;
             // 
-            // Deny
+            // btnDeny
             // 
-            Deny.Location = new Point(107, 326);
-            Deny.Name = "Deny";
-            Deny.Size = new Size(75, 34);
-            Deny.TabIndex = 18;
-            Deny.Text = "Deny";
-            Deny.UseVisualStyleBackColor = true;
+            btnDeny.Location = new Point(0, 0);
+            btnDeny.Name = "btnDeny";
+            btnDeny.Size = new Size(75, 23);
+            btnDeny.TabIndex = 24;
             // 
             // btnConfirm
             // 
-            btnConfirm.Location = new Point(107, 273);
+            btnConfirm.Location = new Point(188, 194);
             btnConfirm.Name = "btnConfirm";
             btnConfirm.Size = new Size(75, 34);
             btnConfirm.TabIndex = 19;
             btnConfirm.Text = "Confirm";
             btnConfirm.UseVisualStyleBackColor = true;
+            btnConfirm.Click += btnConfirm_Click;
             // 
-            // button17
+            // btnReceipt
             // 
-            button17.Location = new Point(107, 208);
-            button17.Name = "button17";
-            button17.Size = new Size(75, 53);
-            button17.TabIndex = 20;
-            button17.Text = " Withdraw with Receipt";
-            button17.UseVisualStyleBackColor = true;
+            btnReceipt.Location = new Point(188, 133);
+            btnReceipt.Name = "btnReceipt";
+            btnReceipt.Size = new Size(75, 34);
+            btnReceipt.TabIndex = 20;
+            btnReceipt.Text = "Receipt";
+            btnReceipt.UseVisualStyleBackColor = true;
+            btnReceipt.Click += btnReceipt_Click;
+            // 
+            // btnTransfer
+            // 
+            btnTransfer.Location = new Point(580, 73);
+            btnTransfer.Name = "btnTransfer";
+            btnTransfer.Size = new Size(75, 41);
+            btnTransfer.TabIndex = 21;
+            btnTransfer.Text = "Transfer";
+            btnTransfer.UseVisualStyleBackColor = true;
+            btnTransfer.Click += btnTransfer_Click;
+            // 
+            // btnChangePin
+            // 
+            btnChangePin.Location = new Point(580, 18);
+            btnChangePin.Name = "btnChangePin";
+            btnChangePin.Size = new Size(75, 39);
+            btnChangePin.TabIndex = 22;
+            btnChangePin.Text = "Change Pin";
+            btnChangePin.UseVisualStyleBackColor = true;
+            btnChangePin.Click += btnChangePin_Click;
+            // 
+            // btnLogOut
+            // 
+            btnLogOut.Location = new Point(580, 194);
+            btnLogOut.Name = "btnLogOut";
+            btnLogOut.Size = new Size(75, 32);
+            btnLogOut.TabIndex = 23;
+            btnLogOut.Text = "Log Out";
+            btnLogOut.UseVisualStyleBackColor = true;
+            btnLogOut.Click += btnLogOut_Click_1;
+            // 
+            // btnCancel
+            // 
+            btnCancel.Location = new Point(580, 136);
+            btnCancel.Name = "btnCancel";
+            btnCancel.Size = new Size(75, 31);
+            btnCancel.TabIndex = 25;
+            btnCancel.Text = "Cancel";
+            btnCancel.UseVisualStyleBackColor = true;
+            btnCancel.Click += btnCancel_Click;
             // 
             // ATMForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(941, 482);
-            Controls.Add(button17);
+            ClientSize = new Size(939, 478);
+            Controls.Add(btnCancel);
+            Controls.Add(btnLogOut);
+            Controls.Add(btnChangePin);
+            Controls.Add(btnTransfer);
+            Controls.Add(btnReceipt);
             Controls.Add(btnConfirm);
-            Controls.Add(Deny);
+            Controls.Add(btnDeny);
             Controls.Add(btn4);
             Controls.Add(btn1);
             Controls.Add(btn5);
@@ -295,8 +345,12 @@
         private Button btn5;
         private Button btn1;
         private Button btn4;
-        private Button Deny;
+        private Button btnDeny;
         private Button btnConfirm;
-        private Button button17;
+        private Button btnReceipt;
+        private Button btnTransfer;
+        private Button btnChangePin;
+        private Button btnLogOut;
+        private Button btnCancel;
     }
 }
