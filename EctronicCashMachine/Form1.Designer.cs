@@ -36,9 +36,9 @@
             btn7 = new Button();
             btn8 = new Button();
             lblTitle = new Label();
-            btnC = new Button();
+            btnClear = new Button();
             btn0 = new Button();
-            btnA = new Button();
+            btnAccept = new Button();
             btn3 = new Button();
             btn2 = new Button();
             btn6 = new Button();
@@ -58,6 +58,7 @@
             btn9.TabIndex = 0;
             btn9.Text = "9";
             btn9.UseVisualStyleBackColor = true;
+            btn9.Click += btn9_Click;
             // 
             // lblOutput
             // 
@@ -101,6 +102,7 @@
             btn7.TabIndex = 5;
             btn7.Text = "7";
             btn7.UseVisualStyleBackColor = true;
+            btn7.Click += btn7_Click;
             // 
             // btn8
             // 
@@ -110,6 +112,7 @@
             btn8.TabIndex = 6;
             btn8.Text = "8";
             btn8.UseVisualStyleBackColor = true;
+            btn8.Click += btn8_Click;
             // 
             // lblTitle
             // 
@@ -122,14 +125,15 @@
             lblTitle.TabIndex = 7;
             lblTitle.Text = "Money Marketplace";
             // 
-            // btnC
+            // btnClear
             // 
-            btnC.Location = new Point(795, 300);
-            btnC.Name = "btnC";
-            btnC.Size = new Size(56, 23);
-            btnC.TabIndex = 9;
-            btnC.Text = "C";
-            btnC.UseVisualStyleBackColor = true;
+            btnClear.Location = new Point(795, 300);
+            btnClear.Name = "btnClear";
+            btnClear.Size = new Size(56, 23);
+            btnClear.TabIndex = 9;
+            btnClear.Text = "Clear";
+            btnClear.UseVisualStyleBackColor = true;
+            btnClear.Click += btnClear_Click;
             // 
             // btn0
             // 
@@ -139,15 +143,17 @@
             btn0.TabIndex = 10;
             btn0.Text = "0";
             btn0.UseVisualStyleBackColor = true;
+            btn0.Click += btn0_Click;
             // 
-            // btnA
+            // btnAccept
             // 
-            btnA.Location = new Point(649, 300);
-            btnA.Name = "btnA";
-            btnA.Size = new Size(56, 23);
-            btnA.TabIndex = 11;
-            btnA.Text = "A";
-            btnA.UseVisualStyleBackColor = true;
+            btnAccept.Location = new Point(649, 300);
+            btnAccept.Name = "btnAccept";
+            btnAccept.Size = new Size(56, 23);
+            btnAccept.TabIndex = 11;
+            btnAccept.Text = "Accept";
+            btnAccept.UseVisualStyleBackColor = true;
+            btnAccept.Click += btnAccept_Click;
             // 
             // btn3
             // 
@@ -157,6 +163,7 @@
             btn3.TabIndex = 12;
             btn3.Text = "3";
             btn3.UseVisualStyleBackColor = true;
+            btn3.Click += btn3_Click;
             // 
             // btn2
             // 
@@ -166,6 +173,7 @@
             btn2.TabIndex = 13;
             btn2.Text = "2";
             btn2.UseVisualStyleBackColor = true;
+            btn2.Click += btn2_Click;
             // 
             // btn6
             // 
@@ -175,6 +183,7 @@
             btn6.TabIndex = 14;
             btn6.Text = "6";
             btn6.UseVisualStyleBackColor = true;
+            btn6.Click += btn6_Click;
             // 
             // btn5
             // 
@@ -184,6 +193,7 @@
             btn5.TabIndex = 15;
             btn5.Text = "5";
             btn5.UseVisualStyleBackColor = true;
+            btn5.Click += btn5_Click;
             // 
             // btn1
             // 
@@ -193,6 +203,7 @@
             btn1.TabIndex = 16;
             btn1.Text = "1";
             btn1.UseVisualStyleBackColor = true;
+            btn1.Click += btn1_Click;
             // 
             // btn4
             // 
@@ -202,6 +213,7 @@
             btn4.TabIndex = 17;
             btn4.Text = "4";
             btn4.UseVisualStyleBackColor = true;
+            btn4.Click += btn4_Click;
             // 
             // Deny
             // 
@@ -244,9 +256,9 @@
             Controls.Add(btn6);
             Controls.Add(btn2);
             Controls.Add(btn3);
-            Controls.Add(btnA);
+            Controls.Add(btnAccept);
             Controls.Add(btn0);
-            Controls.Add(btnC);
+            Controls.Add(btnClear);
             Controls.Add(lblTitle);
             Controls.Add(btn8);
             Controls.Add(btn7);
@@ -274,9 +286,9 @@
         private Button btn7;
         private Button btn8;
         private Label lblTitle;
-        private Button btnC;
+        private Button btnClear;
         private Button btn0;
-        private Button btnA;
+        private Button btnAccept;
         private Button btn3;
         private Button btn2;
         private Button btn6;
